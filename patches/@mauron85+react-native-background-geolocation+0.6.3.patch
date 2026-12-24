@@ -789,6 +789,49 @@ index 4065e38..af19745 100644
              <intent-filter>
                  <action android:name="android.accounts.AccountAuthenticator"/>
              </intent-filter>
+diff --git a/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/BackgroundGeolocationModule.java b/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/BackgroundGeolocationModule.java
+index 629c99e..23c5f14 100644
+--- a/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/BackgroundGeolocationModule.java
++++ b/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/BackgroundGeolocationModule.java
+@@ -102,7 +102,11 @@ public class BackgroundGeolocationModule extends ReactContextBaseJavaModule impl
+     @Override
+     public void onHostResume() {
+         logger.info("App will be resumed");
+-        facade.resume();
++        try {
++            facade.resume();
++        } catch (Exception e) {
++            logger.warn("Failed to resume background geolocation", e);
++        }
+         sendEvent(FOREGROUND_EVENT, null);
+     }
+ 
+@@ -112,7 +116,11 @@ public class BackgroundGeolocationModule extends ReactContextBaseJavaModule impl
+     @Override
+     public void onHostPause() {
+         logger.info("App will be paused");
+-        facade.pause();
++        try {
++            facade.pause();
++        } catch (Exception e) {
++            logger.warn("Failed to pause background geolocation", e);
++        }
+         sendEvent(BACKGROUND_EVENT, null);
+     }
+ 
+@@ -123,7 +131,11 @@ public class BackgroundGeolocationModule extends ReactContextBaseJavaModule impl
+     @Override
+     public void onHostDestroy() {
+         logger.info("Destroying plugin");
+-        facade.destroy();
++        try {
++            facade.destroy();
++        } catch (Exception e) {
++            logger.warn("Failed to destroy background geolocation", e);
++        }
+ //        facade = null;
+     }
+ 
 diff --git a/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/headless/HeadlessService.java b/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/headless/HeadlessService.java
 index 50a31b4..d0d90cc 100644
 --- a/node_modules/@mauron85/react-native-background-geolocation/android/lib/src/main/java/com/marianhello/bgloc/react/headless/HeadlessService.java
